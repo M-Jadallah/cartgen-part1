@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام توليد الشهادات</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-certificate"></i> نظام توليد الشهادات</h1>
+            <p>توليد شهادات تقدير للطلاب مع تحكم كامل في التصميم والإعدادات</p>
+        </header>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="students">إدارة الطلاب</div>
+            <div class="tab" data-tab="dates">التواريخ</div>
+            <div class="tab" data-tab="design">تصميم الشهادة</div>
+            <div class="tab" data-tab="export">تصدير PDF</div>
+        </div>
+        
+        <!-- قسم إدارة الطلاب -->
+        <div class="tab-content active" id="students-tab">
+            <h2 class="section-title"><i class="fas fa-users"></i> إدارة الطلاب</h2>
+            
+            <div class="form-group">
+                <label for="student-name">اسم الطالب:</label>
+                <input type="text" id="student-name" placeholder="أدخل اسم الطالب">
+            </div>
+            
+            <div class="form-group">
+                <label for="student-part">الجزء المحفوظ:</label>
+                <input type="text" id="student-part" placeholder="أدخل الجزء الذي تم حفظه">
+            </div>
+            
+            <div class="actions">
+                <button class="btn" id="add-student">
+                    <i class="fas fa-plus"></i> إضافة طالب
+                </button>
+                <button class="btn btn-danger" id="remove-student">
+                    <i class="fas fa-trash"></i> حذف آخر طالب
+                </button>
+            </div>
+            
+            <div class="form-group">
+                <h3>قائمة الطلاب</h3>
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th>اسم الطالب</th>
+                            <th>الجزء المحفوظ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students-list">
+                        <!-- سيتم إضافة الطلاب هنا -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- قسم التواريخ -->
+        <div class="tab-content" id="dates-tab">
+            <h2 class="section-title"><i class="fas fa-calendar-alt"></i> إدارة التواريخ</h2>
+            
+            <div class="date-inputs">
+                <div class="form-group">
+                    <label for="day">اليوم:</label>
+                    <input type="text" id="day" placeholder="يوم الأسبوع">
+                </div>
+                
+                <div class="form-group">
+                    <label for="hijri-date">التاريخ الهجري:</label>
+                    <input type="text" id="hijri-date" placeholder="التاريخ الهجري">
+                </div>
+                
+                <div class="form-group">
+                    <label for="gregorian-date">التاريخ الميلادي:</label>
+                    <input type="text" id="gregorian-date" placeholder="التاريخ الميلادي">
+                </div>
+            </div>
+            
+            <div class="actions">
+                <button class="btn" id="generate-dates">
+                    <i class="fas fa-sync"></i> توليد التواريخ تلقائياً
+                </button>
+                <button class="btn btn-success" id="save-dates">
+                    <i class="fas fa-save"></i> حفظ التواريخ
+                </button>
+            </div>
+        </div>
+        
+        <!-- قسم تصميم الشهادة (دمج المعاينة والتحكم بالعناصر) -->
+        <div class="tab-content" id="design-tab">
+            <h2 class="section-title"><i class="fas fa-eye"></i> تصميم الشهادة</h2>
+            
+            <div class="design-container">
+                <div class="preview-container">
+                    <div class="certificate" id="certificate">
+                        <!-- سيتم إضافة العناصر ديناميكياً -->
+                    </div>
+                </div>
+                
+                <div class="controls-container">
+                    <h2 class="section-title"><i class="fas fa-sliders-h"></i> التحكم في عناصر الشهادة</h2>
+                    
+                    <div class="element-controls">
+                        <div class="control-group">
+                            <label>نوع الخط:</label>
+                            <select id="font-family">
+                                <option value="Arial, sans-serif">Arial</option>
+                                <option value="'Times New Roman', serif">Times New Roman</option>
+                                <option value="'Courier New', monospace">Courier New</option>
+                                <option value="Tahoma, sans-serif">Tahoma</option>
+                                <option value="'Traditional Arabic', serif">Traditional Arabic</option>
+                            </select>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label>لون الخط:</label>
+                            <input type="color" id="font-color" value="#000000">
+                        </div>
+                        
+                        <div class="control-group">
+                            <label>حجم الخط:</label>
+                            <input type="range" id="font-size" min="10" max="48" value="24">
+                            <span id="font-size-value">24px</span>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label>سمك الخط:</label>
+                            <select id="font-weight">
+                                <option value="normal">عادي</option>
+                                <option value="bold">غامق</option>
+                                <option value="bolder">أغامق</option>
+                                <option value="lighter">أفتح</option>
+                            </select>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label>نمط الخط:</label>
+                            <select id="font-style">
+                                <option value="normal">عادي</option>
+                                <option value="italic">مائل</option>
+                            </select>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label>محاذاة النص:</label>
+                            <select id="text-align">
+                                <option value="right">يمين</option>
+                                <option value="center">وسط</option>
+                                <option value="left">يسار</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="actions">
+                        <button class="btn" id="apply-styles">
+                            <i class="fas fa-paint-brush"></i> تطبيق التصميم
+                        </button>
+                        <button class="btn" id="reset-positions">
+                            <i class="fas fa-undo"></i> إعادة العناصر للموضع الافتراضي
+                        </button>
+                        <button class="btn btn-success" id="save-design">
+                            <i class="fas fa-save"></i> حفظ الإعدادات والمواضع
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم تصدير PDF -->
+        <div class="tab-content" id="export-tab">
+            <h2 class="section-title"><i class="fas fa-file-pdf"></i> تصدير الشهادات</h2>
+            
+            <div class="form-group">
+                <label>اختر الطلاب للتصدير:</label>
+                <select id="export-select" size="5" style="height: 150px;">
+                    <option value="all">جميع الطلاب</option>
+                    <!-- سيتم إضافة الطلاب هنا -->
+                </select>
+            </div>
+            
+            <div class="actions">
+                <button class="btn btn-success" id="export-single">
+                    <i class="fas fa-file-export"></i> تصدير شهادة واحدة
+                </button>
+                <button class="btn btn-success" id="export-all">
+                    <i class="fas fa-file-download"></i> تصدير جميع الشهادات
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2023 نظام توليد الشهادات | تم التطوير بواسطة فريق التقنية</p>
+        </div>
+    </div>
+
+    <!-- عنصر التحميل -->
+    <div id="loading" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>جاري إنشاء الشهادة، الرجاء الانتظار...</p>
+    </div>
+
+    <!-- مكتبات خارجية -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
